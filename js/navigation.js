@@ -87,7 +87,13 @@
 
       if (activeId) {
         navLinkItems.forEach(function (link) {
-          link.classList.toggle('active', link.getAttribute('href') === '#' + activeId);
+          var isActive = link.getAttribute('href') === '#' + activeId;
+          link.classList.toggle('active', isActive);
+          if (isActive) {
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
         });
       }
 
