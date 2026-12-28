@@ -19,6 +19,11 @@ Static single-page marketing and quote-request website for **Sabari Builders** (
 ```text
 .
 ├── index.html              # Single-page markup and form configuration
+├── 404.html                # Branded standalone 404 fallback page
+├── robots.txt              # Crawler directives referencing sitemap.xml
+├── sitemap.xml             # Canonical XML sitemap
+├── .editorconfig           # Formatting defaults (UTF-8, LF, 2 spaces)
+├── DEPLOYMENT.md           # Static hosting and Web3Forms checklist
 ├── css/
 │   ├── tokens.css          # Design tokens (colors, typography, spacing)
 │   ├── base.css            # Base reset and editorial defaults
