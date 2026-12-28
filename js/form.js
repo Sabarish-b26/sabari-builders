@@ -174,6 +174,8 @@
 
       formStatus.textContent = '';
       formStatus.className = 'form-status form-status--' + type;
+      formStatus.setAttribute('role', type === 'error' ? 'alert' : 'status');
+      formStatus.setAttribute('aria-live', type === 'error' ? 'assertive' : 'polite');
 
       var span = document.createElement('span');
       span.textContent = message;
@@ -260,10 +262,11 @@
         })
         .catch(function (err) {
           var isTimeout = err && err.name === 'AbortError';
+          var displayPhone = (SabariSite.CONFIG && SabariSite.CONFIG.phoneDisplay) || '+91 98765 43210';
           showStatus(
             isTimeout
               ? 'Request timed out on your connection. Please tap WhatsApp to send your details instantly.'
-              : 'Network issue while sending. Please tap WhatsApp or call +91 98765 43210 directly.',
+              : 'Network issue while sending. Please tap WhatsApp or call ' + displayPhone + ' directly.',
             'error'
           );
         })
